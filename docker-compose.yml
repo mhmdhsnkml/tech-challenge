@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tech-challenge-db
+    ports:
+      - "55432:5432"
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: tech_challenge
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d tech_challenge"]
+      interval: 2s
+      timeout: 5s
+      retries: 10
